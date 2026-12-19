@@ -1,5 +1,4 @@
 require("dotenv").config();
-console.log(process.env.MONGO_URI);
 const mongoose =
   require("mongoose");
 
@@ -106,8 +105,6 @@ const regex =
   return lines
     .map((line) => {
       const match = line.match(regex);
-      console.log("LINE:", line);
-console.log("MATCH:", match);
       if (!match) return null;
 
       let date = match[1].trim();
@@ -194,9 +191,6 @@ function parseInstagram(jsonData) {
         const date = `${dateObj.getDate()}/${dateObj.getMonth() + 1}/${dateObj.getFullYear()}`;
         const time = `${hour}:${minute} ${modifier}`;
 
-if (/[^\x00-\x7F]/.test(msg.content)) {
-  console.log("RAW:", msg.content);
-}
         return {
           date,
           time,

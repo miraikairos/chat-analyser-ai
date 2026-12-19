@@ -8,6 +8,8 @@
 
 **Transform everyday conversations into meaningful insights.**
 
+[Live demo](https://chat-analyser-ai.vercel.app/) · [Report an issue](https://github.com/miraikairos/chat-analyser-ai/issues) · [License (ISC)](LICENSE)
+
 Chat Analyser AI is a multi-platform conversation analytics application that transforms exported chat histories into interactive visualizations, communication statistics and behavioral insights.
 
 It helps users explore communication patterns, engagement trends and conversation dynamics across WhatsApp, Instagram and Telegram.
@@ -61,10 +63,21 @@ Behavioral insights are heuristic estimates based on messaging patterns and shou
 |----------|-------------|---------|
 | WhatsApp Android | .txt | ✅ |
 | WhatsApp iOS | .txt | ✅ |
-| Telegram | .html | ✅ |
+| Telegram | .html, .json | ✅ |
 | Instagram | .json | ✅ |
 
 ---
+
+<details>
+<summary>View the in-app chat import guide</summary>
+
+![Chat import guide](import-guide.png)
+
+![Additional chat import instructions](import2.png)
+
+</details>
+
+> Export formats vary by device and locale. The parser currently expects supported date and message formats; some exports may need additional parsing support.
 
 ## ⚙️ How It Works
 
@@ -143,7 +156,7 @@ npm install
 
 ### 4. Configure environment variables
 
-Create a `.env` file in the project root.
+Copy `.env.example` to `.env` in the project root and update the values if needed.
 
 ```env
 MONGO_URI=mongodb://127.0.0.1:27017/chat_analyser
@@ -168,7 +181,7 @@ http://localhost:5000
 
 ### 6. Run the frontend
 
-Serve the frontend using a local static server such as VS Code Live Server and configure its API URLs to point to your local backend.
+Open `index.html` using a static server such as VS Code Live Server. To use the local backend, replace the hosted API base `https://chat-analyser-ai-1.onrender.com` in `index.html` with `http://localhost:5000`. The backend currently generates report links using the hosted Vercel URL; adjust that URL in `server.js` when testing locally.
 
 ---
 
@@ -198,7 +211,8 @@ Chat histories may contain sensitive personal information.
 - Only upload conversations you have permission to process.
 - Avoid uploading confidential or sensitive information.
 - Shared reports may contain conversation data stored in MongoDB.
-- Treat generated report links as sensitive.
+- Treat generated report links as sensitive. Report retrieval currently uses the report ID without authentication.
+- The current `/stats` endpoint uses the most recently analyzed chat in server memory. Avoid deploying it publicly with confidential data until request isolation and access controls are implemented.
 - Use anonymized or synthetic chat data during development.
 
 ---
@@ -223,7 +237,8 @@ Chat histories may contain sensitive personal information.
 - [ ] Improved large-file processing
 - [ ] Automated parser testing
 - [ ] Advanced conversation comparison
-- [ ] Automatic report expiration
+- [ ] Automatic report expiration and authenticated report access
+- [ ] Isolate analysis data between users
 - [ ] Improved accessibility
 
 ---
@@ -292,6 +307,10 @@ Please include steps to reproduce the issue, expected behavior and relevant tech
 - Role: Creator and Primary Maintainer
 
 ---
+
+## 📄 License
+
+This project is released under the [ISC License](LICENSE).
 
 ## ⭐ Support the Project
 
